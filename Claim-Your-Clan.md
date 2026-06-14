@@ -119,7 +119,7 @@ Inside the Your ClanSocket account card:
 
 Your panel header should now show your clan name in **green** (no more `(unclaimed)`) and your telemetry begins streaming to the dashboard.
 
-![plugin-active](../screenshots/plugin-active.png)
+![plugin-active](screenshots/plugin-active.png)
 
 ---
 
