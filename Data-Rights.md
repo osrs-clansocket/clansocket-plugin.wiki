@@ -1,76 +1,78 @@
 # Data rights
 
-> every account has full control over its data on clansocket.com. browse, export, delete. no leader gate, no support ticket needed.
+> Every account has controls over its data on clansocket.com. Browse, export, leave-the-site wipe. No leader gate, no support ticket needed.
 
-## the summary card
+## The summary card
 
-your account page shows a Data rights summary at a glance:
+Your account page shows a Data rights summary at a glance:
 
 ![clansocket-data-rights-card](screenshots/clansocket-data-rights-card.png)
 
-four numbers:
+Four stats:
 
-- **ROWS** — total rows stored across all tables for your account
-- **SIZE** — on-disk size of your data
-- **DBS** — number of databases involved (the server is sharded by domain)
-- **SINCE** — how long ago your accounts oldest stored row is from
+- **rows** — total rows stored across all tables for your account.
+- **size** — on-disk size of your data.
+- **dbs** — number of databases involved (the server is sharded by domain).
+- **since** — how long ago your account's oldest stored row is from.
 
-three actions:
+Three actions:
 
-- **Browse my data** — open the full row inspector
-- **Export zip** — generate a downloadable archive of everything
-- **Remove all data** — wipe everything tied to your account (irreversible)
+- **Browse my data** — open the full row inspector.
+- **Export zip** — generate a downloadable archive of everything.
+- **Remove all data** — leave the site. Irreversible. See below.
 
-## browse my data
+## Browse my data
 
-clicking Browse opens the full inspector:
+Clicking Browse opens the full inspector:
 
 ![clansocket-data-rights-management](screenshots/clansocket-data-rights-management.png)
 
-a grid of every row currently stored, organized into cards. each card is one logical record — a stat snapshot, a loot drop, a quest completion, a chat message, a location ping. you can scan the whole surface in one pass.
+A grid of every row currently stored, organized into cards. Each card is one logical record — a stat snapshot, a loot drop, a quest completion, a chat message, a location ping. You can scan the whole surface in one pass.
 
-this is not a curated view. it is the actual data the server holds, rendered directly. nothing is hidden.
+This is not a curated view. It is the actual data the server holds, rendered directly. Nothing is hidden.
 
-## export zip
+## Export zip
 
-generates a zip containing your full account data in machine-readable form. handy for:
+Generates a zip containing your full account data in machine-readable form. Handy for:
 
-- migrating off ClanSocket
-- archiving before deletion
-- giving to a regulator if you need a GDPR data portability artefact
+- Migrating off ClanSocket.
+- Archiving before deletion.
+- Giving to a regulator if you need a GDPR data portability artefact.
 
-## remove all data
+There is a cooldown between exports. If you've recently generated one, the button shows "Cooldown · {time remaining}" until you're allowed to export again.
 
-red button at the bottom of the card. clicking prompts a hard confirmation. on confirm:
+## Remove all data
 
-- every row tied to your account is deleted
-- your dashboard membership is dissolved (you re-claim if you want back in)
-- the plugin keeps running locally but the server forgets you
+The red button at the bottom of the Data rights card. Clicking opens a hard confirmation modal that spells out the exact scope.
 
-irreversible.
+This is a **leave-the-site wipe**, not a "delete just my game data" action. On confirm:
 
-## whats in scope
+- Your site profile and login are deleted.
+- **Every clan you own is destroyed** — including all its members' data, tokens, and the clan itself. Members of clans you own lose access to ClanSocket for that clan.
+- Your telemetry, clan chats, and sessions across every clan you've ever been in are wiped.
+- For every clan you manage but don't own, you are dropped as manager.
+- You are logged out.
+- Cannot be undone.
 
-"all data tied to your account" means everything the server stored that originated from your plugin streams. thats roughly:
+If you only want to stop streaming or pause your data, disable individual streams from the [Side panel](Side-Panel) instead. Remove all data is for permanently leaving the site.
 
-- identity records (RSN, account hash, clan + rank, session starts)
-- skill snapshots + xp deltas
-- combat events (hitsplats, deaths, slayer state)
-- state events (vitals, prayer, boosts, status effects)
-- location pings (if you enabled Location)
-- inventory / bank / rune pouch snapshots
-- loot drops + pet drops
-- progression (quests, diaries, clues, collection log, combat achievements)
-- clan chat (if enabled, with sanitization applied)
-- menu actions (if enabled)
-- farming patch state
+## What this account holds
 
-it does NOT touch:
+When you read the Data rights stat card, the rows represented include everything your plugin has streamed to clansocket.com under your account hash. Roughly:
 
-- data tied to other members of your clan
-- data the dashboard derives but doesnt store (real-time projection caches)
+- Identity records (RSN, account hash, clan and rank, session starts).
+- Skill snapshots and XP deltas.
+- Combat events (hitsplats, deaths, slayer state).
+- State events (vitals, prayer, boosts, status effects).
+- Location pings (if you enabled Location).
+- Inventory, bank, and rune pouch snapshots.
+- Loot drops and pet drops.
+- Progression (quests, diaries, clues, collection log, combat achievements).
+- Clan chat (if enabled, with sanitization applied).
+- Menu actions (if enabled).
+- Farming patch state.
 
-## related
+## Related
 
-- [Privacy overview](Privacy-Overview) — what gets sent + why
-- [Side panel](Side-Panel) — where the per-stream toggles live to limit what gets sent in the first place
+- [Privacy overview](Privacy-Overview) — what gets sent and why.
+- [Side panel](Side-Panel) — where the per-stream toggles live to limit what gets sent in the first place.

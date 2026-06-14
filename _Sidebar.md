@@ -14,9 +14,9 @@
 - [Data rights](Data-Rights)
 
 **Reference**
-- _coming soon: stream gates, protocol, features, developer guide_
+- _Coming soon: stream gates, protocol, features, developer guide_
 
 ---
 
-repo: [osrs-clansocket/clansocket-plugin](https://github.com/osrs-clansocket/clansocket-plugin)
-site: [clansocket.com](https://clansocket.com)
+Repo: [osrs-clansocket/clansocket-plugin](https://github.com/osrs-clansocket/clansocket-plugin)
+Site: [clansocket.com](https://clansocket.com)

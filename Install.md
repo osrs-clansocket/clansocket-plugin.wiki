@@ -1,38 +1,38 @@
 # Install
 
-> for clan members + anyone curious. three steps + a sanity check.
+> For clan members and anyone curious. Three steps plus a sanity check.
 
-## 1. install via RuneLite plugin hub
+## 1. Install via the RuneLite plugin hub
 
-open RuneLite → configuration wrench (top right) → **Plugin Hub** tab → search **ClanSocket** → install.
+Open RuneLite → configuration wrench (top right) → **Plugin Hub** tab → search **ClanSocket** → install.
 
-once installed, ClanSocket appears in your plugin list and the ClanSocket icon shows up in the right-hand side panel rail.
+Once installed, ClanSocket appears in your plugin list and the ClanSocket icon shows up in the right-hand side panel rail.
 
-## 2. log in to RuneScape
+## 2. Log in to RuneScape
 
-the plugin only does anything once youre logged in to OSRS through RuneLite. on login it figures out which clan youre in (the in-game clan, not the chat-only channel) and reports identity to clansocket.com.
+The plugin only does anything once you're logged in to OSRS through RuneLite. On login it figures out which clan you're in (the in-game clan, not the chat-only channel) and reports identity to clansocket.com.
 
-→ if your clan IS registered on clansocket.com: the panel header shows **clan: YourClan** in green, your telemetry starts streaming
-→ if your clan is NOT registered: the panel header shows **clan: YourClan (unclaimed)**, an in-game chat reminder fires once per 24h, and no leader can see your data until someone claims it. see [Claim your clan](Claim-Your-Clan).
+→ If your clan IS registered on clansocket.com: the panel header shows **clan: YourClan** in green and your telemetry starts streaming.
+→ If your clan is NOT registered: the panel header shows **clan: YourClan (unclaimed)**, an in-game chat reminder fires once every 24 hours, and no leader can see your data until someone claims it. See [Claim your clan](Claim-Your-Clan).
 
-## 3. open the side panel
+## 3. Open the side panel
 
-click the **ClanSocket** icon in the RuneLite side rail. youll see:
+Click the **ClanSocket** icon in the RuneLite side rail. You'll see:
 
-- the **header** with connection state + clan status + reset button
-- the **Presets** section (7 slots, Manual or Clan mode)
-- 24 **telemetry cards**, one per data stream
-- the **footer** with site + repo links
+- The **header** with connection state, clan status, and reset button.
+- The **Presets** section (7 slots, Manual or Clan mode).
+- 24 **telemetry cards**, one per data stream.
+- The **footer** with site and repo links.
 
-full anatomy on [Side panel](Side-Panel).
+Full anatomy on the [Side panel](Side-Panel) page.
 
-## sanity check
+## Sanity check
 
-once the panel is open and youre logged in, the header should show **Online** (green dot) and your clan name. the FREQUENT cards (XP gains, Combat, Vitals, etc.) start showing sparkline activity within a few ticks of doing anything in-game.
+Once the panel is open and you're logged in, the header should show **Online** (green dot) and your clan name. The FREQUENT cards (XP gains, Combat, Vitals, etc.) start showing sparkline activity within a few ticks of doing anything in-game.
 
-if it doesnt: see [Privacy overview](Privacy-Overview) for the toggles, or open an issue at the repo.
+If it doesn't: see [Privacy overview](Privacy-Overview) for the toggles, or open an issue at the repo.
 
-## what next
+## What's next
 
-- members → [Privacy overview](Privacy-Overview) so you know whats being sent
-- leaders → [Claim your clan](Claim-Your-Clan) to register on clansocket.com
+- Members → [Privacy overview](Privacy-Overview) so you know what's being sent.
+- Leaders → [Claim your clan](Claim-Your-Clan) to register on clansocket.com.

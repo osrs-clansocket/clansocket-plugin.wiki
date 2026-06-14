@@ -1,60 +1,60 @@
 # Consent banners
 
-> the gold-pulsing prompts that sometimes appear above your telemetry cards. two kinds, same shape, one job: confirm a thing that affects your account.
+> The green-pulsing prompts that sometimes appear above your telemetry cards. Two kinds, same shape, one job: confirm a thing that affects your account.
 
 ![ingame-panel-notif-clan-claim](screenshots/ingame-panel-notif-clan-claim.png)
 
-both banners share this layout:
+Both banners share this layout:
 
-- **title row** — what kind of request (e.g. "clan claim request") + countdown ("4m 31s left")
-- **subtitle** — who is asking + what theyre asking for
-- **CONFIRM** + **REJECT** buttons
+- **Title row** — what kind of request (for example, "clan claim request") plus the countdown ("4m 31s left").
+- **Subtitle** — who is asking and what they're asking for.
+- **CONFIRM** and **REJECT** buttons.
 
-border pulses gold while the request is live. if you do nothing, the request auto-cancels at countdown zero (typically ~5 minutes).
+The border pulses green while the request is live. If you do nothing, the request auto-cancels at countdown zero (typically around 5 minutes).
 
-## the two kinds
+## The two kinds
 
-### clan claim request
+### Clan claim request
 
-triggered when someone on clansocket.com submits an RSN claim that resolves to you. (you are logged in as the RSN they entered.) the subtitle reads:
+Triggered when someone on clansocket.com submits an RSN claim that resolves to you (you are logged in as the RSN they entered). The subtitle reads:
 
 > *Bane's Lab wants to claim clan 'Varietyz' as rsn 'Smoked today' on clansocket.com*
 
-- **CONFIRM** — you proved ownership, the claimant gets leader controls on the dashboard. ClanSocket sends approval + your clan roster + titles as proof.
-- **REJECT** — nothing happens, the claimant is denied, you can try again later.
+- **CONFIRM** — you proved ownership. The claimant gets leader controls on the dashboard. ClanSocket sends approval plus your clan roster and titles as proof.
+- **REJECT** — nothing happens. The claimant is denied and can try again later.
 
-full flow context: [Claim your clan](Claim-Your-Clan).
+Full flow context: [Claim your clan](Claim-Your-Clan).
 
 ### RSN verify request
 
-triggered when someone on clansocket.com submits an RSN verify (not a clan claim — just proving they control an RSN, e.g. for linking a secondary account). the subtitle reads who wants to verify which RSN.
+Triggered when someone on clansocket.com submits an RSN verify (not a clan claim — just proving they control an RSN, for example to link a secondary account). The subtitle reads who wants to verify which RSN.
 
 - **CONFIRM** — the verifier gets that RSN attached to their account.
 - **REJECT** — denied, no link.
 
-## who can trigger one
+## Who can trigger one
 
-only people on clansocket.com initiate these. they never originate from your plugin. when the server sends one to your panel, ClanSocket displays the banner — you decide.
+Only people on clansocket.com initiate these. They never originate from your plugin. When the server sends one to your panel, ClanSocket displays the banner — you decide.
 
-## what if i miss it
+## What if I miss it
 
-countdown runs to zero, banner disappears, request is dropped server-side. the asker has to re-submit on the dashboard. nothing is approved by inaction.
+The countdown runs to zero, the banner disappears, and the request is dropped server-side. The asker has to re-submit on the dashboard. Nothing is approved by inaction.
 
-## what if i REJECT by accident
+## What if I REJECT by accident
 
-re-submit from the dashboard. there is no penalty for rejection.
+Re-submit from the dashboard. There is no penalty for rejection.
 
-## what if the chat notif fires but no banner appears
+## What if the chat notification fires but no banner appears
 
-possible causes:
+Possible causes:
 
-- the side panel isnt open — click the ClanSocket icon in the side rail
-- youre logged in as a different RSN than the one the claim is for
-- ClanSocket plugin is disabled
-- youre logged out of OSRS
+- The side panel isn't open — click the ClanSocket icon in the side rail.
+- You're logged in as a different RSN than the one the claim is for.
+- The ClanSocket plugin is disabled.
+- You're logged out of OSRS.
 
-## related
+## Related
 
-- [Claim your clan](Claim-Your-Clan) — the full claim walkthrough
-- [Privacy overview](Privacy-Overview) — the broader consent model (also includes Location + Clan-mode prompts)
-- [Side panel](Side-Panel) — where the banner appears
+- [Claim your clan](Claim-Your-Clan) — the full claim walkthrough.
+- [Privacy overview](Privacy-Overview) — the broader consent model (also includes Location and Clan-mode prompts).
+- [Side panel](Side-Panel) — where the banner appears.
