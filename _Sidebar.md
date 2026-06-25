@@ -13,8 +13,11 @@
 - [Privacy overview](Privacy-Overview)
 - [Data rights](Data-Rights)
 
+**For developers**
+- [Local development](Local-Development)
+
 **Reference**
-- _Coming soon: stream gates, protocol, features, developer guide_
+- _Coming soon: stream gates, protocol, features_
 
 ---
 
