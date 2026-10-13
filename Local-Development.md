@@ -1,68 +1,58 @@
 # Local development
 
-> For developers running the plugin against a local `clansocket-app` server instead of `wss://ws.clansocket.com/data`. Covers the TLS cert handshake that bites every new local-dev setup.
+For developers who run the plugin against a relay on their own machine instead of `wss://ws.clansocket.com/data`.
 
-## The error
+## Point the plugin at your relay
 
-Pointing the plugin's WebSocket URL at a local dev server (`wss://localhost:<port>/data`) fails the TLS handshake:
+In the plugin's settings, open **Network customization** and set **WebSocket URL**:
 
-```
+- `ws://localhost:<port>/data` for a relay serving plain HTTP on your machine;
+- `wss://<host>:<port>/data` for a relay behind TLS.
+
+An address without a scheme gets `wss://`. A blank value uses `wss://ws.clansocket.com/data`.
+
+## A self-signed certificate
+
+A `wss://` address with a self-signed certificate fails the TLS handshake:
+
+```text
 PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 ```
 
-The dev server (`clansocket-app/main/server/src/certs.ts`) writes a self-signed cert to `clansocket-app/main/server/certs/cert.pem`. Java rejects it because its `lib/security/cacerts` trust store has no matching root.
+Java trusts the certificates in the `lib/security/cacerts` store of the JVM that runs the plugin. Each JVM has its own store, and IntelliJ often runs the plugin on a project-pinned JDK rather than the one on `JAVA_HOME`.
 
-`cacerts` is **per-JVM, not per-machine**. Importing the cert into your system `JAVA_HOME` does nothing if the plugin process runs on a different JVM — and with IntelliJ that's the default.
+### Find the JVM that runs the plugin
 
-## Find the JVM that actually runs the plugin
+Start the plugin's run configuration, then list the Java processes:
 
-Launch the plugin run config, then resolve the JVM behind its PID.
-
-```
+```text
 jps -lvm
 ```
 
-Look for `com.clansocket.ClanSocketPluginTest` and note its PID. Then resolve its executable path:
+Note the PID of `com.clansocket.ClanSocketPluginTest` and resolve its executable:
 
-- **Windows:** `wmic process where processid=<PID> get executablepath`
-- **Linux/macOS:** `readlink /proc/<PID>/exe`
+- Windows: `wmic process where processid=<PID> get executablepath`
+- Linux and macOS: `readlink /proc/<PID>/exe`
 
-The output is the exact `java.exe` (or `java`) path the plugin runs on. IntelliJ commonly returns something under `~/.jdks/temurin-<version>/bin/java.exe` — an auto-downloaded project-pinned JDK that bypasses `JAVA_HOME`, `PATH`, and `where java`. That's the JVM whose `cacerts` you need to write to.
+### Import the certificate
 
-## Import the cert
+Use the `keytool` beside that `java`:
 
-Use the `keytool` that ships next to that resolved `java`:
-
-```
+```text
 <jvm-path>/bin/keytool -importcert -trustcacerts -noprompt -cacerts -storepass changeit \
   -alias clansocket-localhost \
-  -file path/to/clansocket-app/main/server/certs/cert.pem
+  -file path/to/cert.pem
 ```
 
-Restart the plugin run config. `SSLContext` reads `cacerts` once at initialization, so any process started before the import keeps the old trust set.
+Restart the run configuration. Java reads the store once at start.
 
-## Verify
+### Check the import
 
-Match the two SHA-256 fingerprints:
+The two SHA-256 fingerprints match when the import reached the right store:
 
-```
+```text
 <jvm-path>/bin/keytool -list -v -cacerts -storepass changeit -alias clansocket-localhost
-openssl x509 -in path/to/clansocket-app/main/server/certs/cert.pem -noout -fingerprint -sha256
+openssl x509 -in path/to/cert.pem -noout -fingerprint -sha256
 ```
 
-Identical fingerprints prove you imported into a `cacerts` the running JVM actually reads. A mismatch means you imported into the wrong cacerts — almost always because `keytool` resolved through `PATH` to your system JDK instead of the project-pinned one. Re-run with the full `<jvm-path>/bin/keytool` prefix.
-
-## After a server cert regen
-
-`certsValid()` in `certs.ts` rewrites `cert.pem` whenever the file is missing, has broken PEM headers, or has expired. Every regen produces a new fingerprint and invalidates the prior import. Delete the stale alias, then re-import:
-
-```
-<jvm-path>/bin/keytool -delete -cacerts -storepass changeit -alias clansocket-localhost
-<jvm-path>/bin/keytool -importcert -trustcacerts -noprompt -cacerts -storepass changeit \
-  -alias clansocket-localhost \
-  -file path/to/clansocket-app/main/server/certs/cert.pem
-```
-
-## Skip TLS in dev instead
-
-If the cert dance is more friction than help, set `BEHIND_PROXY=1` in `clansocket-app/.env` and change the plugin's WebSocket URL to `ws://localhost:<port>/data`. The dev server then binds plain HTTP (the `https.createServer` branch in `clansocket-app/main/server/src/index.ts` is skipped), removing cert handling entirely. This mirrors how the production droplet runs behind nginx.
+A new certificate has a new fingerprint. Delete the old alias with `keytool -delete -cacerts -storepass changeit -alias clansocket-localhost` and import again.

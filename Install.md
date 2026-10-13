@@ -1,38 +1,32 @@
 # Install
 
-> For clan members and anyone curious. Three steps plus a sanity check.
+## 1. Install from the Plugin Hub
 
-## 1. Install via the RuneLite plugin hub
+Open RuneLite, select the configuration wrench, open the **Plugin Hub** tab, search for **ClanSocket** and install it.
 
-Open RuneLite → configuration wrench (top right) → **Plugin Hub** tab → search **ClanSocket** → install.
+The ClanSocket icon then appears in the side panel rail.
 
-Once installed, ClanSocket appears in your plugin list and the ClanSocket icon shows up in the right-hand side panel rail.
+## 2. Log in
 
-## 2. Log in to RuneScape
+The plugin starts when you log in to Old School RuneScape through RuneLite. It connects to `wss://ws.clansocket.com/data` and reports your account and your in-game clan to the relay.
 
-The plugin only does anything once you're logged in to OSRS through RuneLite. On login it figures out which clan you're in (the in-game clan, not the chat-only channel) and reports identity to clansocket.com.
-
-→ If your clan IS registered on clansocket.com: the panel header shows **clan: YourClan** in green and your telemetry starts streaming.
-→ If your clan is NOT registered: the panel header shows **clan: YourClan (unclaimed)**, an in-game chat reminder fires once every 24 hours, and no leader can see your data until someone claims it. See [Claim your clan](Claim-Your-Clan).
+Your events reach a site only after your clan's Owner or Deputy Owner has approved that site with an in-game prompt. Until then the relay drops them. See [Claim your clan](Claim-Your-Clan).
 
 ## 3. Open the side panel
 
-Click the **ClanSocket** icon in the RuneLite side rail. You'll see:
+Select the ClanSocket icon in the side rail. The panel shows the connection, your clan and one switch for each stream. See [Side panel](Side-Panel).
 
-- The **header** with connection state, clan status, and reset button.
-- The **Presets** section (7 slots, Manual or Clan mode).
-- 24 **telemetry cards**, one per data stream.
-- The **footer** with site and repo links.
+## Check that it works
 
-Full anatomy on the [Side panel](Side-Panel) page.
+The panel header shows **Online** and your clan's name. The relay's own page at [clansocket.com](https://clansocket.com) shows the number of plugins online.
 
-## Sanity check
+If the panel stays disconnected:
 
-Once the panel is open and you're logged in, the header should show **Online** (green dot) and your clan name. The FREQUENT cards (XP gains, Combat, Vitals, etc.) start showing sparkline activity within a few ticks of doing anything in-game.
+- Check that the **WebSocket URL** setting under **Network customization** is blank. A blank value uses the relay at `wss://ws.clansocket.com/data`.
+- Check the relay's state at [clansocket.com](https://clansocket.com).
+- Update the plugin from the Plugin Hub. The relay refuses an outdated plugin.
 
-If it doesn't: see [Privacy overview](Privacy-Overview) for the toggles, or open an issue at the repo.
+## Next
 
-## What's next
-
-- Members → [Privacy overview](Privacy-Overview) so you know what's being sent.
-- Leaders → [Claim your clan](Claim-Your-Clan) to register on clansocket.com.
+- Members: [Privacy overview](Privacy-Overview).
+- Leaders: [Claim your clan](Claim-Your-Clan).

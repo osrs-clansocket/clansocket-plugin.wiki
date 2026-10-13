@@ -1,44 +1,36 @@
 # ClanSocket
 
-Streams real-time OSRS clan and gameplay telemetry from your RuneLite plugin to your clan dashboard at [clansocket.com](https://clansocket.com). Live world map, member roster, per-stream privacy gates, GDPR-grade data rights.
+The ClanSocket plugin sends your own Old School RuneScape game events from RuneLite to the ClanSocket relay at [clansocket.com](https://clansocket.com). The relay passes them on, live, to the sites and services your clan's Owner or Deputy Owner has approved. The relay stores no events.
 
----
+Each stream has its own switch in the side panel, and every switch starts on.
 
 ## What brought you here
 
 ### I'm a clan member
 
-You just installed the plugin and want to know what it does and how to turn things off.
-
-→ **[Install](Install)** — three-step setup
-→ **[Side panel](Side-Panel)** — the panel anatomy
-→ **[Privacy overview](Privacy-Overview)** — what gets sent, what doesn't
-→ **[Consent banners](Consent-Banners)** — the green-pulsing prompts
+- [Install](Install): set up the plugin.
+- [Side panel](Side-Panel): the panel and its switches.
+- [Consent banners](Consent-Banners): the prompts that ask for your confirmation.
+- [Privacy overview](Privacy-Overview): what the plugin sends and who receives it.
 
 ### I'm a clan leader
 
-You want your clan registered on clansocket.com so the dashboard shows live data.
-
-→ **[Claim your clan](Claim-Your-Clan)** — the full claim walkthrough
-→ **[Dashboard tour](Dashboard-Tour)** — roster, live map, member view
-→ **[Privacy overview](Privacy-Overview)** — the trust story for your members
-→ **[Data rights](Data-Rights)** — browse / export / delete
+- [Claim your clan](Claim-Your-Clan): approve a site or service for your clan.
+- [Data rights](Data-Rights): where your members' data is held and how they control it.
 
 ### I'm a developer
 
-You want to read the source, contribute, or build against the protocol.
-
-→ Source: [github.com/osrs-clansocket/clansocket-plugin](https://github.com/osrs-clansocket/clansocket-plugin)
-→ Wiki dev docs: coming soon — architecture, protocol, contributing
-
----
+- [Become a consumer](https://clansocket.com/#consumers): the step-by-step guide to building on the relay.
+- [API reference](https://clansocket.com/#api): every route, frame and event field.
+- [Local development](Local-Development): run the plugin against a relay on your own machine.
+- Source: [github.com/osrs-clansocket/clansocket-plugin](https://github.com/osrs-clansocket/clansocket-plugin)
 
 ## Quick facts
 
-|  |  |
+| | |
 |---|---|
-| Transport | Single WebSocket → `wss://ws.clansocket.com/data` |
-| Auth | Account-bound: in-game clan name + RuneScape Name (RSN) |
-| Privacy | 24 per-stream toggles, default on, all can be disabled from the panel |
-| Data rights | Browse / export zip / delete-all from clansocket.com |
-| Tenancy | Clan-derived: the server figures out which clan you belong to |
+| Connection | One WebSocket to `wss://ws.clansocket.com/data` |
+| Identity | Your RuneScape name, account hash, clan and rank |
+| Streams | 24 switches in the side panel, all on at install |
+| Storage | The relay stores no events. Approved services store what they receive. |
+| Relay status | [clansocket.com](https://clansocket.com) |

@@ -1,61 +1,41 @@
 # Side panel
 
-> The in-RuneLite UI surface. One panel, four regions, 24 togglable cards.
-
 ![plugin-active](screenshots/plugin-active.png)
 
-The panel docks to the RuneLite side rail. Click the ClanSocket icon to open.
+The panel docks to the RuneLite side rail. Select the ClanSocket icon to open it.
 
-## The four regions
+## Header
 
-### 1. Header (top)
+- **ClanSocket** title and version.
+- The relay address (`ws.clansocket.com`).
+- Your clan's name.
+- A status dot: green when online, grey when offline, orange while reconnecting.
+- **Reset**: sets the stream counters for the current account to zero.
 
-- **ClanSocket** title and version (for example, `v1.0.0`).
-- WebSocket host line (`ws.clansocket.com`).
-- **clan: YourClan** in green if registered, **(unclaimed)** in orange if not.
-- **Status dot** (green = Online, gray = Offline, orange = Reconnect).
-- **Reset** link to zero out stream counters for the current account.
+## Presets
 
-### 2. Presets section
+- **Manual** and **Clan** mode.
+- **Save** and seven slot buttons. The active slot is gold, saved slots are grey and empty slots are dim. Shift-click a slot to delete it.
+- In **Clan** mode the slot row hides. Your clan's approved service sets your switches, and your own presets stay saved and read-only. Switching to Clan mode asks for your confirmation first. Switch back to Manual at any time.
 
-- **Manual** / **Clan** mode toggle.
-- **Save** button plus 7 slot buttons (1–7).
-- The active slot is gold; saved slots are gray; empty slots are dim.
-- Shift-click a slot to delete it.
-- In **Clan** mode the slot row hides — config is pushed from clansocket.com instead.
+## Stream cards
 
-### 3. Telemetry cards (the body)
+24 cards, one per stream.
 
-24 cards, one per data stream. Two render modes:
+Cards for frequent streams show a 60-second activity line and a rate: XP gains, Combat, Slayer, Vitals, Prayer, Stat boosts, Status effects, Location, Inventory, Rune pouch, Loot, Clan chat and Menu actions.
 
-**FREQUENT** cards show a 60-second sparkline plus a per-second rate:
+Cards for occasional streams show when the last event was sent: Level-ups, Death, Bank, Pet drops, Quests, Diaries, Clues, Collection log, Combat achievements and Farming patches.
 
-XP gains · Combat · Slayer · Vitals · Prayer · Stat boosts · Status effects · Location · Inventory · Rune pouch · Loot · Clan chat · Menu actions
+Select a card to turn its stream off. The card greys out and the stream stops at once. Select it again to turn the stream back on. Turning Location back on asks for your confirmation.
 
-**INFREQUENT** cards show a `Last: Nm ago` indicator plus a dot color:
+In Clan mode the cards are locked.
 
-Level-ups · Death · Bank · Pet drops · Quests · Diaries · Clues · Collection log · Combat achievements · Farming patches
+## Banners
 
-Click any card to **toggle** that stream off. The card grays out and the sparkline or last-event indicator turns to `✗`. Click again to re-enable. The tooltip on hover shows the total sent count for the current account.
-
-Cards are **locked** (non-clickable) while you're in Clan mode — your clan leader controls the toggles.
-
-### 4. Footer
-
-- **clansocket.com** link.
-- **github.com/osrs-clansocket/clansocket-plugin** link.
-
-## Consent banners
-
-When clansocket.com sends a consent request, a green-pulsing banner appears above the telemetry cards. There are two kinds:
-
-- **RSN verify request** — someone is verifying that you control an RSN.
-- **Clan claim request** — someone is claiming your in-game clan.
-
-Both render with the same shape: title, countdown, subtitle, CONFIRM, REJECT. Full identification and behavior on the [Consent banners](Consent-Banners) page.
+When a service asks your clan for access, or asks to verify your name, a banner appears above the cards. See [Consent banners](Consent-Banners).
 
 ## Related
 
-- [Install](Install) — how to get the panel running.
-- [Privacy overview](Privacy-Overview) — what each card actually controls.
-- [Consent banners](Consent-Banners) — the pulsing prompts above the cards.
+- [Install](Install)
+- [Privacy overview](Privacy-Overview)
+- [Consent banners](Consent-Banners)

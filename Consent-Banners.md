@@ -1,60 +1,49 @@
 # Consent banners
 
-> The green-pulsing prompts that sometimes appear above your telemetry cards. Two kinds, same shape, one job: confirm a thing that affects your account.
-
 ![ingame-panel-notif-clan-claim](screenshots/ingame-panel-notif-clan-claim.png)
 
-Both banners share this layout:
+A banner appears above the stream cards when a site or service asks for something only you can confirm. Each banner shows:
 
-- **Title row** — what kind of request (for example, "clan claim request") plus the countdown ("4m 31s left").
-- **Subtitle** — who is asking and what they're asking for.
-- **CONFIRM** and **REJECT** buttons.
+- the kind of request and a countdown;
+- who is asking and what they ask for;
+- **CONFIRM** and **REJECT**.
 
-The border pulses green while the request is live. If you do nothing, the request auto-cancels at countdown zero (typically around 5 minutes).
+The border pulses while the request is open. An unanswered request ends after one minute.
 
-## The two kinds
+The banners name **clansocket.com**, the address of the relay. The service asking is the one named at the start of the banner.
 
-### Clan claim request
+## Clan claim request
 
-Triggered when someone on clansocket.com submits an RSN claim that resolves to you (you are logged in as the RSN they entered). The subtitle reads:
+A site or service asks your clan to approve it. The banner reads:
 
-> *Bane's Lab wants to claim clan 'Varietyz' as rsn 'Smoked today' on clansocket.com*
+> *My Clan Site wants to claim clan 'iron foundry' as rsn 'Zezima' on clansocket.com*
 
-- **CONFIRM** — you proved ownership. The claimant gets leader controls on the dashboard. ClanSocket sends approval plus your clan roster and titles as proof.
-- **REJECT** — nothing happens. The claimant is denied and can try again later.
+Every online member of the clan sees it. Only a confirm from an **Owner** or **Deputy Owner** counts.
 
-Full flow context: [Claim your clan](Claim-Your-Clan).
+- **CONFIRM** gives the named service your clan's live stream for 180 days, or until the service gives the access up. The plugin sends your clan's roster and rank titles with the confirmation as proof.
+- **REJECT**, or no answer, gives nothing away.
 
-### RSN verify request
+See [Claim your clan](Claim-Your-Clan).
 
-Triggered when someone on clansocket.com submits an RSN verify (not a clan claim — just proving they control an RSN, for example to link a secondary account). The subtitle reads who wants to verify which RSN.
+## Name verify request
 
-- **CONFIRM** — the verifier gets that RSN attached to their account.
-- **REJECT** — denied, no link.
+A site or service asks you to confirm that your RuneScape name and account are yours, for example to link your account on that site. Only the player logged in with the requested name sees it.
 
-## Who can trigger one
+- **CONFIRM** tells the service your name and account hash. It gives no access to your clan's data.
+- **REJECT**, or no answer, tells the service nothing.
 
-Only people on clansocket.com initiate these. They never originate from your plugin. When the server sends one to your panel, ClanSocket displays the banner — you decide.
+## If you did not expect it
 
-## What if I miss it
+Reject it. A rejected or expired request gives nothing away, and the service can ask again later.
 
-The countdown runs to zero, the banner disappears, and the request is dropped server-side. The asker has to re-submit on the dashboard. Nothing is approved by inaction.
+## If no banner appears
 
-## What if I REJECT by accident
-
-Re-submit from the dashboard. There is no penalty for rejection.
-
-## What if the chat notification fires but no banner appears
-
-Possible causes:
-
-- The side panel isn't open — click the ClanSocket icon in the side rail.
-- You're logged in as a different RSN than the one the claim is for.
-- The ClanSocket plugin is disabled.
-- You're logged out of OSRS.
+- Open the side panel.
+- Log in with the RuneScape name the service asked about.
+- Check that the plugin is enabled and you are logged in.
 
 ## Related
 
-- [Claim your clan](Claim-Your-Clan) — the full claim walkthrough.
-- [Privacy overview](Privacy-Overview) — the broader consent model (also includes Location and Clan-mode prompts).
-- [Side panel](Side-Panel) — where the banner appears.
+- [Claim your clan](Claim-Your-Clan)
+- [Privacy overview](Privacy-Overview)
+- [Side panel](Side-Panel)

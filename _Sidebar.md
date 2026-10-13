@@ -7,19 +7,17 @@
 
 **For clan leaders**
 - [Claim your clan](Claim-Your-Clan)
-- [Dashboard tour](Dashboard-Tour)
 
 **Privacy**
 - [Privacy overview](Privacy-Overview)
 - [Data rights](Data-Rights)
 
 **For developers**
+- [Become a consumer](https://clansocket.com/#consumers)
+- [API reference](https://clansocket.com/#api)
 - [Local development](Local-Development)
-
-**Reference**
-- _Coming soon: stream gates, protocol, features_
 
 ---
 
 Repo: [osrs-clansocket/clansocket-plugin](https://github.com/osrs-clansocket/clansocket-plugin)
-Site: [clansocket.com](https://clansocket.com)
+Relay: [clansocket.com](https://clansocket.com)
